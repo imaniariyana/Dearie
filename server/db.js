@@ -1,4 +1,3 @@
-
 // Import Node.js's built-in SQLite database
 const { DatabaseSync } = require("node:sqlite");
 const path = require("node:path");
@@ -23,5 +22,15 @@ db.exec(`
   )
 `);
 
+// Create a table for journal entries
+db.exec(`
+  CREATE TABLE journals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT,
+    content TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT
+  )
+`);
 // Export the database so other files can use it
 module.exports = db;

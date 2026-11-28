@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 const db = require("./db");
@@ -10,7 +9,7 @@ const PORT = 3001;
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
-// Our first API endpoint
+// First API endpoint
 app.get("/api/hello", (req, res) => {
   res.json({ message: "Hello from Dearie's backend! ♡" });
 });
@@ -33,8 +32,10 @@ app.post("/api/users", (req, res) => {
   let user;
 
   if (existingUser) {
-    db.prepare("UPDATE users SET name = ? WHERE id = ?")
-      .run(name.trim(), existingUser.id);
+    db.prepare("UPDATE users SET name = ? WHERE id = ?").run(
+      name.trim(),
+      existingUser.id,
+    );
 
     user = {
       id: existingUser.id,
@@ -82,9 +83,7 @@ app.post("/api/moods", (req, res) => {
 
   // Save the mood to SQLite
   const result = db
-    .prepare(
-      "INSERT INTO moods (mood, created_at) VALUES (?, ?)"
-    )
+    .prepare("INSERT INTO moods (mood, created_at) VALUES (?, ?)")
     .run(mood, createdAt);
 
   const newMood = {
@@ -105,11 +104,69 @@ app.get("/api/moods", (req, res) => {
     .prepare(
       `SELECT id, mood, created_at AS createdAt
        FROM moods
-       ORDER BY id DESC`
+       ORDER BY id DESC`,
     )
     .all();
 
   res.json(moods);
+});
+
+// Create a new journal entry
+app.post("/api/journals", (req, res) => {
+  const { title, content } = req.body || {};
+
+  if (typeof content !== "string" || !content.trim()) {
+    return res.status(400).json({
+      message: "Please write something in your journal ♡",
+    });
+  }
+
+  const journalTitle = typeof title === "string" ? title.trim() : "";
+
+  const createdAt = new Date().toISOString();
+
+  const result = db
+    .prepare(
+      `
+    INSERT INTO journals (title, content, created_at)
+    VALUES (?, ?, ?)
+  `,
+    )
+    .run(journalTitle, content.trim(), createdAt);
+
+  const newJournal = {
+    id: Number(result.lastInsertRowid),
+    title: journalTitle,
+    content: content.trim(),
+    createdAt,
+    updatedAt: null,
+  };
+
+  res.status(201).json({
+    message: "Journal entry saved successfully! ♡",
+    entry: newJournal,
+  });
+});
+
+// Get all saved journal entries
+app.get("/api/journals", (req, res) => {
+  const journals = db
+    .prepare(
+      `
+      SELECT id, title, content,
+        created_at AS createdAt,
+        updated_at AS updatedAt
+      FROM journals
+      ORDER BY id DESC
+    `,
+    )
+    .all();
+
+  res.json(journals);
+});
+
+app.patch("/api/journals/:id", (req, res) => {
+  
 });
 
 // Start the server
