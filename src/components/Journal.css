@@ -1,0 +1,164 @@
+.journal {
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.journal-card {
+  background: #fdf0f4;
+  border: 1px solid #ead3dc;
+  border-radius: 20px;
+  padding: 28px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.journal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.journal-card h2 {
+  margin: 0 0 10px;
+  color: #9f6077;
+  font-size: 24px;
+}
+
+.journal-card p {
+  margin: 0 0 18px;
+  color: #6f5961;
+  line-height: 1.5;
+}
+
+.journal-card span {
+  color: #a85f79;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.saved-journals {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-entry {
+  background: #fff8fa;
+  border: 1px solid #ead3dc;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.journal-entry h3 {
+  margin: 0 0 10px;
+  color: #9f6077;
+  font-size: 18px;
+}
+
+.journal-entry p {
+  margin: 0;
+  color: #6f5961;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.journal-editor {
+  background: #fff8fa;
+  border: 1px solid #ead3dc;
+  border-radius: 20px;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.journal-editor > button {
+  background: none;
+  border: none;
+  color: #9f6077;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.journal-editor > button:hover {
+  color: #7f4b5f;
+}
+
+.journal-editor h2 {
+  margin: 0 0 20px;
+  color: #9f6077;
+  font-size: 24px;
+}
+
+.journal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-form input,
+.journal-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #e5cbd5;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #5f4b52;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 14px 16px;
+  outline: none;
+}
+
+.journal-form input {
+  height: 50px;
+}
+
+.journal-form textarea {
+  min-height: 180px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.journal-form input::placeholder,
+.journal-form textarea::placeholder {
+  color: #b99da8;
+}
+
+.journal-form input:focus,
+.journal-form textarea:focus {
+  border-color: #c98da2;
+  box-shadow: 0 0 0 3px rgba(201, 141, 162, 0.12);
+}
+
+.journal-form button {
+  align-self: flex-start;
+  border: none;
+  border-radius: 999px;
+  background: #c98da2;
+  color: white;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.journal-form button:hover {
+  background: #b87991;
+  transform: translateY(-1px);
+}
+
+.journal-error {
+  margin: -10px 0 0;
+  color: #b45f78;
+  font-size: 13px;
+  line-height: 1.4;
+}

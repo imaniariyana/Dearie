@@ -166,7 +166,76 @@ app.get("/api/journals", (req, res) => {
 });
 
 app.patch("/api/journals/:id", (req, res) => {
-  
+  const { title, content } = req.body;
+  const { id } = req.params;
+
+  const result = db
+    .prepare(
+      `
+      UPDATE journals
+      SET title = ?, content = ?, updated_at = ?
+      WHERE id = ?
+    `,
+    )
+    .run(title, content, new Date().toISOString(), id);
+
+  if (result.changes === 0) {
+    return res.status(404).json({ message: "Journal entry not found." });
+  }
+
+  const updatedJournal = db
+    .prepare(
+      `
+      SELECT id, title, content,
+        created_at AS createdAt,
+        updated_at AS updatedAt
+      FROM journals
+      WHERE id = ?
+    `,
+    )
+    .get(id);
+
+  res.json(updatedJournal);
+});
+
+app.delete("/api/journals/:id", (req, res) => {
+  const { id } = req.params;
+
+  const result = db.prepare("DELETE FROM journals WHERE id = ?").run(id);
+
+  if (result.changes === 0) {
+    return res.status(404).json({ message: "Journal entry not found." });
+  }
+
+  res.json({ message: "Journal entry deleted successfully." });
+});
+
+// Create a new journal entry
+app.post("/api/journals", (req, res) => {
+  const { title, content } = req.body;
+
+  const result = db
+    .prepare(
+      `
+      INSERT INTO journals (title, content)
+      VALUES (?, ?)
+    `,
+    )
+    .run(title, content);
+
+  const newJournal = db
+    .prepare(
+      `
+      SELECT id, title, content,
+        created_at AS createdAt,
+        updated_at AS updatedAt
+      FROM journals
+      WHERE id = ?
+    `,
+    )
+    .get(result.lastInsertRowid);
+
+  res.status(201).json(newJournal);
 });
 
 // Start the server

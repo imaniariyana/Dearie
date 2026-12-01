@@ -24,7 +24,7 @@ db.exec(`
 
 // Create a table for journal entries
 db.exec(`
-  CREATE TABLE journals (
+  CREATE TABLE IF NOT EXISTS journals (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title TEXT,
     content TEXT NOT NULL,

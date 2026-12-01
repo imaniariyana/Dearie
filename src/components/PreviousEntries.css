@@ -1,0 +1,104 @@
+.previous-entries {
+  width: 100%;
+  padding: 0 24px 24px;
+  box-sizing: border-box;
+}
+
+.previous-entries-card {
+  background: #fdf0f4;
+  border: 1px solid #ead3dc;
+  border-radius: 20px;
+  padding: 28px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.previous-entries-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.previous-entries-card h2 {
+  margin: 0 0 10px;
+  color: #9f6077;
+  font-size: 24px;
+}
+
+.previous-entries-card p {
+  margin: 0 0 18px;
+  color: #6f5961;
+  line-height: 1.5;
+}
+
+.previous-entries-card span {
+  color: #a85f79;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.entries-archive {
+  background: #fff8fa;
+  border: 1px solid #ead3dc;
+  border-radius: 20px;
+  padding: 28px;
+  box-sizing: border-box;
+}
+
+.entries-archive > button {
+  background: none;
+  border: none;
+  color: #9f6077;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.entries-archive h2 {
+  margin: 0 0 20px;
+  color: #9f6077;
+  font-size: 24px;
+}
+
+.journal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.journal-entry {
+  background: #fdf0f4;
+  border: 1px solid #ead3dc;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.journal-entry h3 {
+  margin: 0 0 10px;
+  color: #9f6077;
+  font-size: 18px;
+}
+
+.journal-entry p {
+  margin: 0;
+  color: #6f5961;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.no-entries {
+  color: #6f5961;
+  line-height: 1.5;
+}
+
+.journal-date {
+  display: block;
+  margin-bottom: 12px;
+  color: #b99da8;
+  font-size: 12px;
+  font-style: italic;
+}

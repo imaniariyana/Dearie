@@ -1,4 +1,6 @@
 import MoodTracker from "./MoodTracker";
+import Journal from "./Journal";
+import PreviousEntries from "./PreviousEntries";
 
 function Dashboard({ userName }) {
   return (
@@ -12,7 +14,10 @@ function Dashboard({ userName }) {
         <h2>Hi, {userName}! ♡</h2>
         <p>Be gentle to yourself</p>
       </div>
+
       <MoodTracker />
+      <Journal />
+      <PreviousEntries />
     </main>
   );
 }
